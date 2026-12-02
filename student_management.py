@@ -1,27 +1,13 @@
-
 import numpy as np
 import pandas as pd
+from pathlib import Path
 
 PASS_MARK = 35
+DATA_FILE = Path(__file__).resolve().parent / "students.csv"
 
-# Creating student dataset
-students = [
-    [101, "Rahul", 20, 85, "CS"],
-    [102, "Priya", 21, 92, "IT"],
-    [103, "Aman", 19, 76, "CS"],
-    [104, "Neha", 20, 88, "IT"],
-    [105, "Rohan", 22, 65, "CS"],
-    [106, "Simran", 21, 95, "IT"],
-    [107, "Karan", 20, 72, "CS"],
-    [108, "Anjali", 19, 90, "IT"],
-    [109, "Vikas", 22, 55, "CS"],
-    [110, "Pooja", 20, 82, "IT"],
-    [111, "Ravi", 21, 70, "Mechanical"]
-]
-
+# Load student dataset from a separate CSV file
 columns = ["ID", "Name", "Age", "Marks", "Department"]
-
-table = pd.DataFrame(students, columns=columns)
+table = pd.read_csv(DATA_FILE)
 
 
 # 1. Display all student information
